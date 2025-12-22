@@ -10,19 +10,42 @@
 
 <button onclick="plusScore(1)">+1</button>
 <button onclick="plusScore(2)">+2</button>
+<button onclick="plusScore(3)">+3</button>
+<button onclick="plusFoul()">Foul</button>
+
 
 
 <script>
 
 const playerStats = {};
 
+function setupPlayer(playerNum){
+    playerStats[playerNum] = {points : 0, fouls : 0};
+    console.log("setting up player: " + playerNum);
+
+}
+
+
+function plusFoul() {
+  var playerNum = prompt('What is the player number');
+    if (playerNum in playerStats ){
+        playerStats[playerNum].fouls = playerStats[playerNum].fouls + 1;
+    } else {
+        setupPlayer(playerNum);
+        playerStats[playerNum].fouls = 1; //seeing this player for the first time
+   }
+  console.log(playerNum);
+  console.log(playerStats);
+  console.log(playerStats[playerNum].fouls);
+}
 
 function plusScore(n) {
   var playerNum = prompt('What is the player number');
     if (playerNum in playerStats){
         playerStats[playerNum].points = playerStats[playerNum].points + n;
     } else {
-        playerStats[playerNum] = {points: n}; //seeing this player for the first time
+        setupPlayer(playerNum);
+        playerStats[playerNum].points = n; //seeing this player for the first time
    }
   console.log(playerNum);
   console.log(playerStats);
