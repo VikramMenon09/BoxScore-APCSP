@@ -7,50 +7,94 @@
 </head>
 <body>
     
-
-<button onclick="plusScore(1)">+1</button>
-<button onclick="plusScore(2)">+2</button>
-<button onclick="plusScore(3)">+3</button>
-<button onclick="plusFoul()">Foul</button>
+Home:
+<button onclick="plusScoreHome(1)">+1</button>
+<button onclick="plusScoreHome(2)">+2</button>
+<button onclick="plusScoreHome(3)">+3</button>
+<button onclick="plusFoulHome()">Foul</button>
+<br> 
+<br> 
+Away:
+<button onclick="plusScoreAway(1)">+1</button>
+<button onclick="plusScoreAway(2)">+2</button>
+<button onclick="plusScoreAway(3)">+3</button>
+<button onclick="plusFoulAway()">Foul</button>
 
 
 
 <script>
 
-const playerStats = {};
+const playerStatsHome = {};
+const playerStatsAway = {};
 
-function setupPlayer(playerNum){
-    playerStats[playerNum] = {points : 0, fouls : 0};
-    console.log("setting up player: " + playerNum);
+function setupPlayerHome(playerNum){
+    playerStatsHome[playerNum] = {points : 0, fouls : 0};
+    console.log("setting up player: " + playerNum +" for home");
 
 }
 
+function setupPlayerAway(playerNum){
+    playerStatsAway[playerNum] = {points : 0, fouls : 0};
+    console.log("setting up player: " + playerNum +" for away");
+}
 
-function plusFoul() {
+
+function plusFoulHome() {
   var playerNum = prompt('What is the player number');
-    if (playerNum in playerStats ){
-        playerStats[playerNum].fouls = playerStats[playerNum].fouls + 1;
+    if (playerNum in playerStatsHome ){
+        playerStatsHome[playerNum].fouls = playerStatsHome[playerNum].fouls + 1;
     } else {
-        setupPlayer(playerNum);
-        playerStats[playerNum].fouls = 1; //seeing this player for the first time
+        setupPlayerHome(playerNum);
+        playerStatsHome[playerNum].fouls = 1; //seeing this player for the first time
    }
   console.log(playerNum);
-  console.log(playerStats);
-  console.log(playerStats[playerNum].fouls);
+  console.log(playerStatsHome);
+  console.log(playerStatsHome[playerNum].fouls);
 }
 
-function plusScore(n) {
+function plusScoreHome(n) {
   var playerNum = prompt('What is the player number');
-    if (playerNum in playerStats){
-        playerStats[playerNum].points = playerStats[playerNum].points + n;
+    if (playerNum in playerStatsHome){
+        playerStatsHome[playerNum].points = playerStatsHome[playerNum].points + n;
     } else {
-        setupPlayer(playerNum);
-        playerStats[playerNum].points = n; //seeing this player for the first time
+        setupPlayerHome(playerNum);
+        playerStatsHome[playerNum].points = n; //seeing this player for the first time
    }
   console.log(playerNum);
-  console.log(playerStats);
-  console.log(playerStats[playerNum].points);
+  console.log(playerStatsHome);
+  console.log(playerStatsHome[playerNum].points);
 }
+
+function plusFoulAway() {
+  var playerNum = prompt('What is the player number');
+    if (playerNum in playerStatsAway ){
+        playerStatsAway[playerNum].fouls = playerStatsAway[playerNum].fouls + 1;
+    } else {
+        setupPlayerAway(playerNum);
+        playerStatsAway[playerNum].fouls = 1; //seeing this player for the first time
+   }
+  console.log(playerNum);
+  console.log(playerStatsAway);
+  console.log(playerStatsAway[playerNum].fouls);
+}
+
+function plusScoreAway(n) {
+  var playerNum = prompt('What is the player number');
+    if (playerNum in playerStatsAway){
+        playerStatsAway[playerNum].points = playerStatsAway[playerNum].points + n;
+    } else {
+        setupPlayerAway(playerNum);
+        playerStatsAway[playerNum].points = n; //seeing this player for the first time
+   }
+  console.log(playerNum);
+  console.log(playerStatsAway);
+  console.log(playerStatsAway[playerNum].points);
+}
+
+
+
+
+
 
 
 </script>
@@ -60,4 +104,3 @@ function plusScore(n) {
 </body>
 </html>
 
- 
