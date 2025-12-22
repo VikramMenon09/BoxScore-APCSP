@@ -8,37 +8,28 @@
 <body>
     
 
-<button onclick="plusOne()">+1</button>
-<button onclick="plusTwo()">+2</button>
+<button onclick="plusScore(1)">+1</button>
+<button onclick="plusScore(2)">+2</button>
 
 
 <script>
 
 const playerStats = {};
 
-function plusOne() {
+
+function plusScore(n) {
   var playerNum = prompt('What is the player number');
     if (playerNum in playerStats){
-        playerStats[playerNum].points = playerStats[playerNum].points + 1;
+        playerStats[playerNum].points = playerStats[playerNum].points + n;
     } else {
-        playerStats[playerNum] = {points: 1}; //seeing this player for the first time
+        playerStats[playerNum] = {points: n}; //seeing this player for the first time
    }
   console.log(playerNum);
   console.log(playerStats);
   console.log(playerStats[playerNum].points);
 }
 
-function plusTwo() {
-  var playerNum = prompt('What is the player number');
-    if (playerNum in playerStats){
-        playerStats[playerNum].points = playerStats[playerNum].points + 2;
-    } else {
-        playerStats[playerNum] = {points: 2}; //seeing this player for the first time
-   }
-  console.log(playerNum);
-  console.log(playerStats);
-  console.log(playerStats[playerNum].points);
-}
+
 </script>
 
 
