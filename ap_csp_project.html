@@ -19,7 +19,9 @@ Away:
 <button onclick="plusScoreAway(2)">+2</button>
 <button onclick="plusScoreAway(3)">+3</button>
 <button onclick="plusFoulAway()">Foul</button>
-
+<br> 
+<br> 
+<button onclick="printBoxScore()">Print Box Score</button>
 
 
 <script>
@@ -91,7 +93,25 @@ function plusScoreAway(n) {
   console.log(playerStatsAway[playerNum].points);
 }
 
+function printBoxScore() {
+  console.log("Home Team Stats:");
+  for (const playerNum in playerStatsHome) {
+    console.log(
+      "Number " + playerNum +
+      " | Points: " + playerStatsHome[playerNum].points +
+      " | Fouls: " + playerStatsHome[playerNum].fouls
+    );
+  }
 
+  console.log("Away Team Stats:");
+  for (const playerNum in playerStatsAway) {
+    console.log(
+      "Number " + playerNum +
+      " | Points: " + playerStatsAway[playerNum].points +
+      " | Fouls: " + playerStatsAway[playerNum].fouls
+    );
+  }
+}
 
 
 
