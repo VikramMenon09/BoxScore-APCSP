@@ -23,6 +23,8 @@ Away:
 <br> 
 <button onclick="printBoxScore()">Print Box Score</button>
 
+<p id="display"></p>
+
 
 <script>
 
@@ -94,8 +96,14 @@ function plusScoreAway(n) {
 }
 
 function printBoxScore() {
+   
+
+    playerStatsHomeSTR = "";
+    playerStatsAwaySTR = "";
+
   console.log("Home Team Stats:");
   for (const playerNum in playerStatsHome) {
+    playerStatsHomeSTR +=  "Number " + playerNum + " | Points: " + playerStatsHome[playerNum].points + " | Fouls: " + playerStatsHome[playerNum].fouls + "<br>";
     console.log(
       "Number " + playerNum +
       " | Points: " + playerStatsHome[playerNum].points +
@@ -105,19 +113,20 @@ function printBoxScore() {
 
   console.log("Away Team Stats:");
   for (const playerNum in playerStatsAway) {
+    playerStatsAwaySTR +=  "Number " + playerNum + " | Points: " + playerStatsAway[playerNum].points + " | Fouls: " + playerStatsAway[playerNum].fouls + "<br>";
+
     console.log(
       "Number " + playerNum +
       " | Points: " + playerStatsAway[playerNum].points +
       " | Fouls: " + playerStatsAway[playerNum].fouls
     );
   }
+   document.getElementById("display").innerHTML = "Home Team Stats<br>" + playerStatsHomeSTR + "<br>Away Team Stats<br>" + playerStatsAwaySTR;
 }
 
 
-
-
-
 </script>
+
 
 
 
