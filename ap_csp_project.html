@@ -123,7 +123,8 @@ function setupPlayerAway(playerNum){
 
 
 function plusFoulHome() {
-  var playerNum = prompt('What is the player number');
+  const playerNum = prompt('What is the player number')?.trim();
+  if (!playerNum || !/^\d+$/.test(playerNum)) return;
     if (playerNum in playerStatsHome ){
         playerStatsHome[playerNum].fouls = playerStatsHome[playerNum].fouls + 1;
     } else {
@@ -136,7 +137,8 @@ function plusFoulHome() {
 }
 
 function plusScoreHome(n) {
-  var playerNum = prompt('What is the player number');
+  const playerNum = prompt('What is the player number')?.trim();
+  if (!playerNum || !/^\d+$/.test(playerNum)) return;
     if (playerNum in playerStatsHome){
         playerStatsHome[playerNum].points = playerStatsHome[playerNum].points + n;
     } else {
@@ -149,7 +151,8 @@ function plusScoreHome(n) {
 }
 
 function plusFoulAway() {
-  var playerNum = prompt('What is the player number');
+  const playerNum = prompt('What is the player number')?.trim();
+  if (!playerNum || !/^\d+$/.test(playerNum)) return;
     if (playerNum in playerStatsAway ){
         playerStatsAway[playerNum].fouls = playerStatsAway[playerNum].fouls + 1;
     } else {
@@ -162,7 +165,8 @@ function plusFoulAway() {
 }
 
 function plusScoreAway(n) {
-  var playerNum = prompt('What is the player number');
+  const playerNum = prompt('What is the player number')?.trim();
+  if (!playerNum || !/^\d+$/.test(playerNum)) return;
     if (playerNum in playerStatsAway){
         playerStatsAway[playerNum].points = playerStatsAway[playerNum].points + n;
     } else {
